@@ -1,0 +1,44 @@
+{
+  "name": "weather-activity-ranker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ranks the next seven days for skiing, surfing, and indoor/outdoor sightseeing in any city.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace @activity-forecast/shared",
+    "dev": "npm run build:shared && concurrently -n api,web -c cyan,magenta \"npm run dev --workspace @activity-forecast/api\" \"npm run dev --workspace @activity-forecast/web\"",
+    "build": "npm run build:shared && npm run build --workspace @activity-forecast/api && npm run build --workspace @activity-forecast/web",
+    "start": "npm run start --workspace @activity-forecast/api",
+    "test": "npm run build:shared && vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,css,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,css,json,md}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true,
+    "esbuild@0.28.1": true,
+    "esbuild@0.25.12": true
+  }
+}
